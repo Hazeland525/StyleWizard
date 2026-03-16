@@ -9,6 +9,8 @@ Style Wizard is a real-time AI personal stylist that lives in your phone. You ho
 
 No more standing in front of your closet wondering what to wear.
 
+[![Watch the demo](https://img.youtube.com/vi/E2_wM4LaUJY/maxresdefault.jpg)](https://youtu.be/E2_wM4LaUJY)
+
 ---
 
 ## ✨ Features
@@ -247,46 +249,9 @@ Instead of asking users to fill in an event field, we parse the AI transcript fo
 
 ---
 
-## 📁 Project Structure
-
-```
-stylecast/
-├── lib/
-│   ├── data/
-│   │   ├── preset_clothes.dart     # Clothing dataset (20 items)
-│   │   └── user_profile.dart       # User appearance descriptors
-│   ├── models/
-│   │   └── app_models.dart         # DetectedItem, SavedLook, ClosetItem, ...
-│   ├── screens/
-│   │   ├── landing_screen.dart     # Onboarding / branding
-│   │   ├── live_session_screen.dart # Front camera + Gemini Live UI
-│   │   ├── back_camera_screen.dart  # Back camera + detection UI
-│   │   ├── virtual_tryon_screen.dart # Multi-look try-on + save
-│   │   └── ootd_closet_screen.dart  # Gallery + closet
-│   ├── services/
-│   │   ├── app_provider.dart        # Central state + all AI orchestration
-│   │   ├── gemini_live_service.dart # Vertex AI Live session wrapper
-│   │   └── audio_session_service.dart # iOS AVAudioSession bridge
-│   ├── theme/
-│   │   └── app_theme.dart          # Dark theme, gold/magenta accent palette
-│   └── utils/
-│       └── audio_output.dart       # flutter_soloud PCM playback
-├── ios/
-│   └── Runner/
-│       └── AppDelegate.swift        # FlutterMethodChannel + AVAudioSession
-├── assets/
-│   ├── clothes/                     # Preset garment images
-│   ├── user/                        # full_body.jpg + face.jpg
-│   └── fonts/                       # CanelaCondensed-LightItalic-Trial.otf
-└── pubspec.yaml
-```
-
----
 
 ## 👥 Team
 
-Built at the **Google Gemini Hackathon 2026**.
+Individual developer built at the **Google Gemini Hackathon 2026**.
 
 ---
-
-*Style Wizard — because getting dressed should be the easiest part of your day.*

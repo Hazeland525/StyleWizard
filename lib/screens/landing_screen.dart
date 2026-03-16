@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -14,45 +12,24 @@ class LandingScreen extends StatefulWidget {
 }
 
 class _LandingScreenState extends State<LandingScreen>
-    with TickerProviderStateMixin {
+    with SingleTickerProviderStateMixin {
   late final AnimationController _fadeCtrl;
-  late final AnimationController _dressCtrl;
   late final Animation<double> _fadeIn;
-  late final Animation<double> _dressProgress;
 
   @override
   void initState() {
     super.initState();
-
     _fadeCtrl = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 1200),
     );
     _fadeIn = CurvedAnimation(parent: _fadeCtrl, curve: Curves.easeOut);
-
-    _dressCtrl = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 2000),
-    );
-    _dressProgress = CurvedAnimation(parent: _dressCtrl, curve: Curves.easeInOut);
-
     _fadeCtrl.forward();
-    Future.delayed(const Duration(milliseconds: 400), () {
-      if (mounted) _dressCtrl.forward();
-    });
-
-    // Subtle idle shimmer after draw-in
-    _dressCtrl.addStatusListener((status) {
-      if (status == AnimationStatus.completed && mounted) {
-        _dressCtrl.repeat(reverse: true, min: 0.92, max: 1.0);
-      }
-    });
   }
 
   @override
   void dispose() {
     _fadeCtrl.dispose();
-    _dressCtrl.dispose();
     super.dispose();
   }
 
@@ -106,7 +83,7 @@ class _LandingScreenState extends State<LandingScreen>
                 ),
                 const SizedBox(height: 20),
                 Text(
-                  "Don't know which clothes to wear?\nSimulate it on the go!",
+                  "Your best look is already in your closet.",
                   style: TextStyle(
                     fontSize: 16,
                     color: AppColors.textSecondary,
@@ -114,15 +91,12 @@ class _LandingScreenState extends State<LandingScreen>
                   ),
                 ),
                 const SizedBox(height: 48),
-                // Dress illustration
+                // Landing illustration
                 Expanded(
                   child: Center(
-                    child: AnimatedBuilder(
-                      animation: _dressProgress,
-                      builder: (_, __) => CustomPaint(
-                        painter: _DressPainter(progress: _dressProgress.value),
-                        size: const Size(180, 240),
-                      ),
+                    child: Image.asset(
+                      'assets/images/landing_illustration.png',
+                      fit: BoxFit.contain,
                     ),
                   ),
                 ),
@@ -163,90 +137,3 @@ class _LandingScreenState extends State<LandingScreen>
   }
 }
 
-// ── Dress outline painter ────────────────────────────────────────────────────
-
-class _DressPainter extends CustomPainter {
-  final double progress;
-  const _DressPainter({required this.progress});
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = AppColors.gold
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.8
-      ..strokeCap = StrokeCap.round
-      ..strokeJoin = StrokeJoin.round;
-
-    final path = _buildDressPath(size);
-    final metrics = path.computeMetrics().toList();
-    final totalLength = metrics.fold(0.0, (sum, m) => sum + m.length);
-    final drawn = totalLength * progress;
-
-    double remaining = drawn;
-    for (final metric in metrics) {
-      if (remaining <= 0) break;
-      final extract = metric.extractPath(0, math.min(remaining, metric.length));
-      canvas.drawPath(extract, paint);
-      remaining -= metric.length;
-    }
-  }
-
-  Path _buildDressPath(Size s) {
-    final w = s.width;
-    final h = s.height;
-
-    final path = Path();
-
-    // Left strap
-    path.moveTo(w * 0.33, 0);
-    path.lineTo(w * 0.33, h * 0.14);
-
-    // Left bodice curve
-    path.cubicTo(
-      w * 0.18, h * 0.18,
-      w * 0.06, h * 0.28,
-      w * 0.02, h * 0.40,
-    );
-
-    // Left skirt flare
-    path.cubicTo(
-      w * -0.04, h * 0.55,
-      w * 0.00, h * 0.75,
-      w * 0.08, h,
-    );
-
-    // Bottom hem
-    path.lineTo(w * 0.92, h);
-
-    // Right skirt flare
-    path.cubicTo(
-      w * 1.00, h * 0.75,
-      w * 1.04, h * 0.55,
-      w * 0.98, h * 0.40,
-    );
-
-    // Right bodice curve
-    path.cubicTo(
-      w * 0.94, h * 0.28,
-      w * 0.82, h * 0.18,
-      w * 0.67, h * 0.14,
-    );
-
-    // Right strap
-    path.lineTo(w * 0.67, 0);
-
-    // Neckline
-    path.moveTo(w * 0.33, h * 0.14);
-    path.quadraticBezierTo(w * 0.50, h * 0.22, w * 0.67, h * 0.14);
-
-    // Waist line
-    path.moveTo(w * 0.05, h * 0.44);
-    path.quadraticBezierTo(w * 0.50, h * 0.52, w * 0.95, h * 0.44);
-
-    return path;
-  }
-
-  @override
-  bool shouldRepaint(_DressPainter old) => old.progress != progress;
-}
