@@ -1,0 +1,65 @@
+name: stylecast
+description: "StyleCast — AI-powered personal style advisor using Gemini Live API"
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.5.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.8
+
+  # Firebase
+  firebase_core: ^4.5.0
+  firebase_ai: ^3.9.0
+  firebase_auth: ^6.2.0
+
+  # Camera & Image
+  camera: ^0.11.0+2
+  image_picker: ^1.1.2
+
+  # Audio
+  record: ^6.2.0
+  audioplayers: ^6.1.0
+
+  # Networking
+  http: ^1.2.2
+  web_socket_channel: ^3.0.3
+
+  # State Management
+  provider: ^6.1.2
+
+  # Utilities
+  path_provider: ^2.1.4
+  permission_handler: ^11.3.1
+  google_fonts: ^6.2.1
+  flutter_animate: ^4.5.0
+  cached_network_image: ^3.4.1
+  lottie: ^3.1.2
+  shimmer: ^3.0.0
+  flutter_soloud: ^3.1.6
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/
+    - assets/animations/
+    - assets/clothes/
+    - assets/user/
+    - assets/fonts/
+
+  fonts:
+    - family: CanelaCondensed
+      fonts:
+        - asset: assets/fonts/CanelaCondensed-LightItalic-Trial.otf
+          weight: 300
+          style: italic
